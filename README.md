@@ -14,13 +14,16 @@ nizozemská stránka pro Nizozemsko a Vlámsko, francouzská pro Valonsko a Brus
 | `anfrage.html` | Německý poptávkový formulář |
 | `impressum.html`, `datenschutz.html` | Německé právní stránky |
 | `cz/` | Česká verze: úvod, registrace, provozovatel webu, ochrana údajů |
-| `nl/` | Nizozemská stránka s formulářem + ochrana údajů. Odstavec „Papieren en regels“ každý rok v lednu zkontrolovat |
-| `fr/` | Francouzská stránka pro Belgii s formulářem + ochrana údajů. Odstavec „Documents et règles“ každý rok v lednu zkontrolovat |
+| `nl/` | Nizozemská úvodní stránka (stejné sekce jako německá), `aanvraag.html` = formulář, `privacy.html`. Sekci „Regels“ každý rok v lednu zkontrolovat |
+| `fr/` | Francouzská úvodní stránka pro Belgii (stejné sekce jako německá), `demande.html` = formulář, `confidentialite.html`. Sekci „Règles“ každý rok v lednu zkontrolovat |
 | `assets/` | `site.css`, `site.js`, písma (lokálně, bez Googlu), obrázky, favicon, logo, OG obrázky (DE, NL, FR) |
 | `vercel.json` | Přesměrování starých adres (`/de/…`, `/cs/…`) a hlavičky |
 | `sitemap.xml`, `robots.txt` | Pro vyhledávače |
 | `api/send.js` | Vercel funkce, která posílá formuláře e-mailem přes Gmail |
 | `package.json` | Knihovna pro odesílání e-mailů (nodemailer) |
+
+Když se změní německá úvodní stránka, je potřeba stejně upravit i `nl/index.html` a `fr/index.html`.
+Stránky oborů a rádce jsou jen německy; nizozemské a francouzské dlaždice oborů vedou rovnou do formuláře (`?gewerk=…`).
 
 ## Formuláře
 Všechny formuláře posílají data na `/api/send` (Vercel funkce), která pošle e-mail přes Gmail.

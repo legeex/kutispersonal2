@@ -95,8 +95,10 @@ html{scroll-behavior:smooth}
 .kp-table tr:last-child td{border-bottom:0}
 .kp-article details p{margin:14px 0 0}
 /* trades strip: keep all items visible on small laptops and tablets */
-@media (min-width:940px) and (max-width:1080px){.kp-strip{gap:18px !important}}
+@media (min-width:940px) and (max-width:1200px){.kp-strip{gap:18px !important}}
 /* long German words in check lists must wrap instead of widening the page */
 main li > svg + span{min-width:0;overflow-wrap:break-word;hyphens:auto}
 /* four languages in the header: tighter menu on tablets and small laptops */
 @media (min-width:901px) and (max-width:1180px){.kp-nav{gap:8px 16px !important;font-size:14px !important}}
+/* arrows in the trade tiles keep their size next to long names */
+a > svg{flex-shrink:0}

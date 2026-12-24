@@ -37,6 +37,9 @@
   <url><loc>https://www.kutispersonal.com/ratgeber/tschechische-firma-pruefen.html</loc><lastmod>2026-12-24</lastmod>
     <priority>0.8</priority></url>
   <url><loc>https://www.kutispersonal.com/anfrage.html</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kutispersonal.com/anfrage.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.kutispersonal.com/nl/aanvraag.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.kutispersonal.com/fr/demande.html"/>
     <priority>0.7</priority></url>
   <url><loc>https://www.kutispersonal.com/cz/</loc><lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.kutispersonal.com/"/>
@@ -58,4 +61,14 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.kutispersonal.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.kutispersonal.com/fr/"/>
     <priority>0.9</priority></url>
+  <url><loc>https://www.kutispersonal.com/nl/aanvraag.html</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kutispersonal.com/anfrage.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.kutispersonal.com/nl/aanvraag.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.kutispersonal.com/fr/demande.html"/>
+    <priority>0.7</priority></url>
+  <url><loc>https://www.kutispersonal.com/fr/demande.html</loc><lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.kutispersonal.com/anfrage.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.kutispersonal.com/nl/aanvraag.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://www.kutispersonal.com/fr/demande.html"/>
+    <priority>0.7</priority></url>
 </urlset>

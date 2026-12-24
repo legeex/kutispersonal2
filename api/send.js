@@ -61,8 +61,8 @@ const FORMS = {
 
 // Jazyk stránky, ze které firma píše (skryté pole „sprache“). Jiná hodnota = německá stránka.
 const LANGS = new Map([
-  ['NL', { name: 'Nizozemština', back: '/nl/', reply: 'Uw aanvraag bij Kutis Personal' }],
-  ['FR', { name: 'Francouzština', back: '/fr/', reply: 'Votre demande chez Kutis Personal' }],
+  ['NL', { name: 'Nizozemština', back: '/nl/aanvraag.html', reply: 'Uw aanvraag bij Kutis Personal' }],
+  ['FR', { name: 'Francouzština', back: '/fr/demande.html', reply: 'Votre demande chez Kutis Personal' }],
 ]);
 
 const cleanLine = (v, max = 200) => String(v || '').replace(/<[^>]*>/g, '').replace(/[\r\n\t]+/g, ' ')
