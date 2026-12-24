@@ -27,7 +27,8 @@ Ve Vercelu (Settings → Environment Variables) musí být nastaveno:
 | `SMTP_USER` | Gmail adresa, ze které se posílá |
 | `SMTP_PASS` | heslo aplikace z Google účtu (16 znaků) |
 | `MAIL_TO` | volitelně – kam poptávky chodí (výchozí = SMTP_USER) |
-| `DISCORD_WEBHOOK` | volitelně – webhook kanálu na Discordu, kam přijde upozornění na novou poptávku / registraci |
+| `DISCORD_WEBHOOK` | volitelně – webhook kanálu na Discordu, kam přijde upozornění na novou poptávku firmy |
+| `DISCORD_WEBHOOK_REGISTRACE` | volitelně – webhook kanálu pro registrace z českého webu (když chybí, jdou do `DISCORD_WEBHOOK`) |
 
 Na Discord jde jen profese, počet, termín a místo (u řemeslníka praxe a němčina). Jméno, firma ani kontakt ne –
 kdyby tam měly chodit, musí se Discord nejdřív doplnit do `datenschutz.html` a `cz/ochrana-udaju.html`.
