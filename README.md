@@ -7,8 +7,9 @@ Německá verze pro firmy hledající subdodavatele, česká verze pro řemesln�
 | Cesta | Obsah |
 |---|---|
 | `index.html` | Německá úvodní stránka |
-| `subunternehmer/` | Rozcestník + 8 stránek podle oborů (SEO) |
-| `ratgeber/` | Odborný článek „Subunternehmer aus Osteuropa beauftragen“ |
+| `subunternehmer/` | Rozcestník + 8 stavebních oborů a 3 stránky pro montážní party (regály, prodejny a veletrhy, průmysl) |
+| `e7c4a91f5d3b4e0c8a26f17b90d2c653.txt` | Veřejný klíč IndexNow: po změně obsahu jím ohlásíme stránky Bingu (není to tajný údaj) |
+| `ratgeber/` | Rozcestník + „Checkliste 2027“ + „Tschechische Firma prüfen“. Minimální mzdy v tabulce a u oborů každý rok v lednu zkontrolovat |
 | `anfrage.html` | Německý poptávkový formulář |
 | `impressum.html`, `datenschutz.html` | Německé právní stránky |
 | `cz/` | Česká verze: úvod, registrace, provozovatel webu, ochrana údajů |
