@@ -25,6 +25,10 @@ nizozemská stránka pro Nizozemsko a Vlámsko, francouzská pro Valonsko a Brus
 Když se změní německá úvodní stránka, je potřeba stejně upravit i `nl/index.html` a `fr/index.html`.
 Stránky oborů a rádce jsou jen německy; nizozemské a francouzské dlaždice oborů vedou rovnou do formuláře (`?gewerk=…`).
 
+## Oznámení o volných partách
+Rámeček pod nadpisem (`class="kp-avail"`) na úvodních stránkách DE/NL/FR, na rozcestníku oborů a u 11 oborů.
+Od data v `data-until` se sám neukazuje. Musí být pravdivý: když party volné nejsou, řádek smazat nebo posunout datum.
+
 ## Formuláře
 Všechny formuláře posílají data na `/api/send` (Vercel funkce), která pošle e-mail přes Gmail.
 Nizozemský a francouzský formulář jsou firemní poptávka se skrytým polem `sprache` (NL/FR): jazyk je pak v předmětu,

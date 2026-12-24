@@ -102,3 +102,8 @@ main li > svg + span{min-width:0;overflow-wrap:break-word;hyphens:auto}
 @media (min-width:901px) and (max-width:1180px){.kp-nav{gap:8px 16px !important;font-size:14px !important}}
 /* arrows in the trade tiles keep their size next to long names */
 a > svg{flex-shrink:0}
+/* time-limited notice under the headline (data-until in the HTML, hidden by site.js after that day) */
+.kp-avail{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:580px;box-sizing:border-box;padding:16px 18px;background:#FDE9DB;border:2px solid #F26A1B;border-radius:6px;color:#0E1A2B;text-decoration:none}
+.kp-avail:hover{background:#FBDDC8;color:#0E1A2B}
+.kp-avail strong{display:block;font-family:Archivo,sans-serif;font-weight:800;font-size:19px;line-height:1.25}
+.kp-avail strong + span{display:block;margin-top:3px;font-size:15px;line-height:1.45;color:#3A414C}

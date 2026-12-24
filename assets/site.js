@@ -29,6 +29,11 @@
   };
   var T = texts[(document.documentElement.lang || 'de').slice(0, 2)] || texts.de;
 
+  /* ---------- časově omezená oznámení: od dne v data-until se už neukazují ---------- */
+  document.querySelectorAll('[data-until]').forEach(function (el) {
+    if (!(new Date() < new Date(el.getAttribute('data-until') + 'T00:00:00'))) el.hidden = true;
+  });
+
   /* ---------- mobile menu ---------- */
   var burger = document.getElementById('kp-burger');
   var mnav = document.getElementById('kp-mnav');
