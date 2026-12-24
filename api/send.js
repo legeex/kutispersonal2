@@ -5,6 +5,7 @@
 //   SMTP_PASS  heslo aplikace z Google účtu (16 znaků, ne běžné heslo!)
 //   MAIL_TO    volitelné – kam mají poptávky chodit (výchozí = SMTP_USER)
 //   SMTP_HOST / SMTP_PORT  volitelné – výchozí smtp.gmail.com / 465
+//   DISCORD_WEBHOOK  volitelné – webhook kanálu, kam po odeslání pípne upozornění (bez jména a kontaktu)
 
 const nodemailer = require('nodemailer');
 
@@ -87,6 +88,45 @@ function transport() {
     secure: port === 465,
     auth: { user: SMTP_USER, pass: process.env.SMTP_PASS },
   });
+}
+
+// Upozornění na Discord. Jen o co jde – jméno, firma, telefon, e-mail ani text zprávy se tam neposílají
+// (nejsou uvedené v zásadách ochrany údajů). Chyba Discordu nikdy nesmí shodit formulář.
+const HOOK = /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/;
+const md = (s) => String(s).replace(/:\/\//g, ': ').replace(/([\\*_~`|>#\[\]()@<])/g, '\\$1').slice(0, 120);
+
+async function discord(embed) {
+  const url = String(process.env.DISCORD_WEBHOOK || '').trim();
+  if (!url) return;
+  if (!HOOK.test(url)) { console.error('DISCORD_WEBHOOK nemá správný tvar'); return; }
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: 'Kutis Personal',
+        allowed_mentions: { parse: [] },
+        embeds: [{ timestamp: new Date().toISOString(), footer: { text: 'kutispersonal.com' }, ...embed }],
+      }),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!r.ok) console.error('discord failed:', r.status);
+  } catch (e) {
+    console.error('discord failed:', e && e.name);
+  }
+}
+
+function newLead(def, values) {
+  const isFirm = def === FORMS.anfrage;
+  const pick = isFirm
+    ? [['gewerk', 'Profese'], ['anzahl', 'Počet lidí'], ['start', 'Termín'], ['ort', 'Místo']]
+    : [['obor', 'Profese'], ['typ', 'Kdo'], ['praxe', 'Praxe'], ['nemcina', 'Němčina'], ['hledam', 'Hledá']];
+  return {
+    title: isFirm ? '🔥 Nová poptávka od firmy' : '👷 Nová registrace řemeslníka',
+    description: 'Kontakt máte v e-mailu. Na webu slibujete odpověď do 24 hodin.',
+    color: isFirm ? 0xF26A1B : 0x3498DB,
+    fields: pick.filter(([k]) => values[k]).map(([k, name]) => ({ name, value: md(values[k]), inline: true })),
+  };
 }
 
 const F = "font-family:Helvetica,Arial,sans-serif;";
@@ -235,7 +275,15 @@ module.exports = async function handler(req, res) {
     });
   } catch (e) {
     console.error('mail failed:', e && e.message);
+    recent.delete(fp); // e-mail neodešel – druhý pokus návštěvníka se nesmí zahodit jako duplicita
+    await discord({
+      title: '⚠️ Formulář na webu: e-mail se neodeslal',
+      description: 'Někdo právě vyplnil ' + (def === FORMS.anfrage ? 'poptávku' : 'registraci') + ', ale k vám nedorazila a na webu uviděl chybu. '
+        + 'Nejčastější důvod je neplatné heslo aplikace z Google účtu (SMTP_PASS ve Vercelu).',
+      color: 0xE74C3C,
+    });
     return finish(false, 'mail', 500);
   }
+  await discord(newLead(def, values));
   return finish(true);
 };
