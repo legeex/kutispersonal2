@@ -1,7 +1,8 @@
 # Kutis Personal – web
 
 Statický web (čisté HTML/CSS/JS, bez build kroku) nasazovaný na Vercel z tohoto repozitáře.
-Německá verze pro firmy hledající subdodavatele, česká verze pro řemeslníky a firmy.
+Německá verze pro firmy hledající subdodavatele, česká verze pro řemeslníky a firmy,
+nizozemská stránka pro Nizozemsko a Vlámsko, francouzská pro Valonsko a Brusel.
 
 ## Struktura
 | Cesta | Obsah |
@@ -13,14 +14,18 @@ Německá verze pro firmy hledající subdodavatele, česká verze pro řemesln�
 | `anfrage.html` | Německý poptávkový formulář |
 | `impressum.html`, `datenschutz.html` | Německé právní stránky |
 | `cz/` | Česká verze: úvod, registrace, provozovatel webu, ochrana údajů |
-| `assets/` | `site.css`, `site.js`, písma (lokálně, bez Googlu), obrázky, favicon, logo, OG obrázek |
+| `nl/` | Nizozemská stránka s formulářem + ochrana údajů. Odstavec „Papieren en regels“ každý rok v lednu zkontrolovat |
+| `fr/` | Francouzská stránka pro Belgii s formulářem + ochrana údajů. Odstavec „Documents et règles“ každý rok v lednu zkontrolovat |
+| `assets/` | `site.css`, `site.js`, písma (lokálně, bez Googlu), obrázky, favicon, logo, OG obrázky (DE, NL, FR) |
 | `vercel.json` | Přesměrování starých adres (`/de/…`, `/cs/…`) a hlavičky |
 | `sitemap.xml`, `robots.txt` | Pro vyhledávače |
 | `api/send.js` | Vercel funkce, která posílá formuláře e-mailem přes Gmail |
 | `package.json` | Knihovna pro odesílání e-mailů (nodemailer) |
 
 ## Formuláře
-Oba formuláře posílají data na `/api/send` (Vercel funkce), která pošle e-mail přes Gmail.
+Všechny formuláře posílají data na `/api/send` (Vercel funkce), která pošle e-mail přes Gmail.
+Nizozemský a francouzský formulář jsou firemní poptávka se skrytým polem `sprache` (NL/FR): jazyk je pak v předmětu,
+v e-mailu i na Discordu. Hodnoty výběrů zůstávají německé, přeložený je jen text.
 Ve Vercelu (Settings → Environment Variables) musí být nastaveno:
 
 | Proměnná | Hodnota |
@@ -32,7 +37,7 @@ Ve Vercelu (Settings → Environment Variables) musí být nastaveno:
 | `DISCORD_WEBHOOK_REGISTRACE` | volitelně – webhook kanálu pro registrace z českého webu (když chybí, jdou do `DISCORD_WEBHOOK`) |
 
 Na Discord jde jen profese, počet, termín a místo (u řemeslníka praxe a němčina). Jméno, firma ani kontakt ne –
-kdyby tam měly chodit, musí se Discord nejdřív doplnit do `datenschutz.html` a `cz/ochrana-udaju.html`.
+kdyby tam měly chodit, musí se Discord nejdřív doplnit do `datenschutz.html`, `cz/ochrana-udaju.html`, `nl/privacy.html` a `fr/confidentialite.html`.
 
 Ochrana proti spamu: skryté pole, minimální doba vyplnění, kontrola duplicit, limit 5 odeslání / 10 min z jedné IP
 a pravidlo firewallu Vercelu pro `/api/send`. Web nepoužívá cookies.

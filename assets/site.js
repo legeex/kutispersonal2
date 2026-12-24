@@ -1,8 +1,7 @@
 /* Kutis Personal – site behaviour (no dependencies, no cookies, no tracking) */
 (function () {
   'use strict';
-  var lang = document.documentElement.lang === 'cs' ? 'cs' : 'de';
-  var T = {
+  var texts = {
     de: {
       sending: 'Wird gesendet …',
       required: 'Bitte füllen Sie alle Pflichtfelder aus.',
@@ -14,8 +13,21 @@
       required: 'Vyplňte prosím všechna povinná pole.',
       failed: 'Odeslání se bohužel nepovedlo. Zavolejte nám prosím na +49 160 98767681 nebo napište na info@kutispersonal.com.',
       open: 'Otevřít menu', close: 'Zavřít menu'
+    },
+    nl: {
+      sending: 'Wordt verstuurd …',
+      required: 'Vul alle verplichte velden in.',
+      failed: 'Het versturen is helaas niet gelukt. Bel ons op +49 160 98767681 of mail naar info@kutispersonal.com.',
+      open: 'Menu openen', close: 'Menu sluiten'
+    },
+    fr: {
+      sending: 'Envoi en cours…',
+      required: 'Veuillez remplir tous les champs obligatoires.',
+      failed: 'L’envoi n’a malheureusement pas fonctionné. Appelez-nous au +49 160 98767681 ou écrivez à info@kutispersonal.com.',
+      open: 'Ouvrir le menu', close: 'Fermer le menu'
     }
-  }[lang];
+  };
+  var T = texts[(document.documentElement.lang || 'de').slice(0, 2)] || texts.de;
 
   /* ---------- mobile menu ---------- */
   var burger = document.getElementById('kp-burger');
@@ -67,7 +79,7 @@
     if (!el || !value) return;
     if (el.tagName === 'SELECT') {
       for (var i = 0; i < el.options.length; i++) {
-        var o = el.options[i].text;
+        var o = el.options[i].value; // u nizozemské a francouzské stránky je hodnota německá, text přeložený
         if (o === value || o.indexOf(value.split(' ')[0]) === 0) { el.selectedIndex = i; break; }
       }
     } else { el.value = value; }

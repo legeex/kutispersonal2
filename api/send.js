@@ -25,7 +25,7 @@ const FORMS = {
     title: ['firma', 'gewerk'],
     head: 'firma', sub: 'name',
     chips: ['gewerk', 'anzahl', 'start', 'ort'],
-    text: 'nachricht', lang: 'DE',
+    text: 'nachricht', lang: 'DE', reply: 'Ihre Anfrage bei Kutis Personal',
     fields: [
       ['gewerk', 'Profese', true],
       ['anzahl', 'Počet', true],
@@ -44,7 +44,7 @@ const FORMS = {
     title: ['jmeno', 'obor'],
     head: 'jmeno', sub: 'typ',
     chips: ['obor', 'praxe', 'nemcina'],
-    text: 'poznamka', lang: 'CZ',
+    text: 'poznamka', lang: 'CZ', reply: 'Vaše registrace u Kutis Personal',
     fields: [
       ['hledam', 'Hledá', false],
       ['typ', 'Jsem', true],
@@ -58,6 +58,12 @@ const FORMS = {
     ],
   },
 };
+
+// Jazyk stránky, ze které firma píše (skryté pole „sprache“). Jiná hodnota = německá stránka.
+const LANGS = new Map([
+  ['NL', { name: 'Nizozemština', back: '/nl/', reply: 'Uw aanvraag bij Kutis Personal' }],
+  ['FR', { name: 'Francouzština', back: '/fr/', reply: 'Votre demande chez Kutis Personal' }],
+]);
 
 const cleanLine = (v, max = 200) => String(v || '').replace(/<[^>]*>/g, '').replace(/[\r\n\t]+/g, ' ')
   .replace(/[\x00-\x1F\x7F]/g, '').trim().slice(0, max);
@@ -128,16 +134,18 @@ async function discord(def, embed) {
   }
 }
 
-function newLead(def, values) {
+function newLead(def, values, lang) {
   const isFirm = def === FORMS.anfrage;
   const pick = isFirm
     ? [['gewerk', 'Profese'], ['anzahl', 'Počet lidí'], ['start', 'Termín'], ['ort', 'Místo']]
     : [['obor', 'Profese'], ['typ', 'Kdo'], ['praxe', 'Praxe'], ['nemcina', 'Němčina'], ['hledam', 'Hledá']];
+  const fields = pick.filter(([k]) => values[k]).map(([k, name]) => ({ name, value: md(values[k]), inline: true }));
+  if (LANGS.has(lang)) fields.push({ name: 'Jazyk', value: LANGS.get(lang).name, inline: true });
   return {
-    title: isFirm ? '🔥 Nová poptávka od firmy' : '👷 Nový zájem z českého webu',
+    title: isFirm ? '🔥 Nová poptávka od firmy' + (LANGS.has(lang) ? ` (${lang})` : '') : '👷 Nový zájem z českého webu',
     description: 'Kontakt máte v e-mailu. Na webu slibujete odpověď do 24 hodin.',
     color: isFirm ? 0xF26A1B : 0x3498DB,
-    fields: pick.filter(([k]) => values[k]).map(([k, name]) => ({ name, value: md(values[k]), inline: true })),
+    fields,
   };
 }
 
@@ -150,7 +158,7 @@ function button(href, label, primary) {
   return `<td style="padding:0 8px 8px 0"><a href="${esc(href)}" style="display:inline-block;padding:12px 18px;background:${bg};border:1px solid ${bd};border-radius:6px;${F}font-size:14px;font-weight:700;color:${fg};text-decoration:none">${esc(label)}</a></td>`;
 }
 
-function html(def, values, rows, when, page, subject) {
+function html(def, values, rows, when, page, subject, lang) {
   const head = values[def.head] || '—';
   const sub = [values[def.sub], def === FORMS.anfrage ? 'Firemní poptávka' : 'Registrace z CZ webu'].filter(Boolean).join(' · ');
   const chipText = (k, v) => k === 'anzahl' ? `${v} ${v === '1' ? 'osoba' : 'osob'}` : k === 'nemcina' ? `Němčina: ${v.toLowerCase()}` : k === 'praxe' ? `Praxe: ${v.toLowerCase()}` : v;
@@ -167,7 +175,7 @@ function html(def, values, rows, when, page, subject) {
     actions += button('tel:' + phone, '📞 Zavolat', true);
     actions += button('https://wa.me/' + phone.replace(/^\+/, '').replace(/^00/, ''), 'WhatsApp', false);
   }
-  if (email) actions += button('mailto:' + email + '?subject=' + encodeURIComponent('Re: ' + subject), '✉️ Odpovědět e-mailem', !phone);
+  if (email) actions += button('mailto:' + email + '?subject=' + encodeURIComponent((LANGS.get(lang) || def).reply), '✉️ Odpovědět e-mailem', !phone);
 
   const skip = new Set([def.head, def.text, ...def.chips]);
   const detail = rows.filter((r) => !skip.has(r.key)).map((r, i, arr) => `<tr>
@@ -191,7 +199,7 @@ function html(def, values, rows, when, page, subject) {
         <td style="width:32px;height:32px;background:#F5F4EF;border-radius:5px;text-align:center;vertical-align:middle"><div style="width:12px;height:12px;background:#F26A1B;margin:0 auto"></div></td>
         <td style="padding-left:10px;${F}line-height:1"><div style="font-size:16px;font-weight:800;color:#ffffff;letter-spacing:.03em">KUTIS</div><div style="font-size:9px;font-weight:600;color:#A9B1BD;letter-spacing:.32em;margin-top:2px">PERSONAL</div></td>
       </tr></table></td>
-      <td align="right" style="vertical-align:middle"><span style="display:inline-block;padding:6px 10px;background:#F26A1B;border-radius:4px;${F}font-size:11px;font-weight:800;color:#0E1A2B;letter-spacing:.08em;text-transform:uppercase">${esc(def.badge)} · ${esc(def.lang)}</span></td>
+      <td align="right" style="vertical-align:middle"><span style="display:inline-block;padding:6px 10px;background:#F26A1B;border-radius:4px;${F}font-size:11px;font-weight:800;color:#0E1A2B;letter-spacing:.08em;text-transform:uppercase">${esc(def.badge)} · ${esc(lang)}</span></td>
     </tr></table>
   </td></tr>
   <tr><td style="padding:28px 28px 6px">
@@ -215,6 +223,7 @@ function html(def, values, rows, when, page, subject) {
 module.exports = async function handler(req, res) {
   const wantsJson = String(req.headers.accept || '').includes('application/json');
   let def = null;
+  let lang = '';
   const finish = (ok, error = '', code = 200) => {
     res.setHeader('Cache-Control', 'no-store');
     if (wantsJson) {
@@ -223,7 +232,8 @@ module.exports = async function handler(req, res) {
       res.end(JSON.stringify({ ok, error }));
     } else {
       res.statusCode = 303;
-      res.setHeader('Location', (def && def === FORMS.registrace ? '/cz/registrace.html' : '/anfrage.html') + (ok ? '?sent=1' : '?error=1'));
+      const back = def && def === FORMS.registrace ? '/cz/registrace.html' : LANGS.has(lang) ? LANGS.get(lang).back : '/anfrage.html';
+      res.setHeader('Location', back + (ok ? '?sent=1' : '?error=1'));
       res.end();
     }
   };
@@ -235,6 +245,8 @@ module.exports = async function handler(req, res) {
   try { body = await readBody(req); } catch (e) { return finish(false, 'body', 400); }
   def = FORMS[cleanLine(body.form, 20)] || null;
   if (!def) return finish(false, 'form', 400);
+  lang = cleanLine(body.sprache, 5).toUpperCase();
+  if (def !== FORMS.anfrage || !LANGS.has(lang)) lang = def.lang;
 
   // roboti: skryté pole + minimální doba vyplnění
   if (body.website) return finish(true);
@@ -261,7 +273,7 @@ module.exports = async function handler(req, res) {
   if (recent.has(fp)) return finish(true);
   recent.set(fp, now);
 
-  const rows = [];
+  const rows = LANGS.has(lang) ? [{ key: 'sprache', label: 'Jazyk firmy', value: LANGS.get(lang).name, link: '' }] : [];
   for (const [key, label] of def.fields) {
     const v = values[key];
     if (!v) continue;
@@ -273,7 +285,7 @@ module.exports = async function handler(req, res) {
   const when = new Date().toLocaleString('cs-CZ', { timeZone: 'Europe/Prague' });
   const page = cleanLine(req.headers.referer || 'kutispersonal.com');
   const titleParts = def.title.map((k) => values[k]).filter(Boolean);
-  const subject = `${def.subject}${titleParts.length ? ': ' + titleParts.join(' – ') : ''} – Kutis Personal`;
+  const subject = `${def.subject}${LANGS.has(lang) ? ` (${lang})` : ''}${titleParts.length ? ': ' + titleParts.join(' – ') : ''} – Kutis Personal`;
   const visitorEmail = isEmail(values[def.contact] || '') ? values[def.contact] : '';
 
   try {
@@ -283,7 +295,7 @@ module.exports = async function handler(req, res) {
       replyTo: visitorEmail || undefined,
       subject,
       text: rows.map((r) => `${r.label}: ${r.value}`).join('\n') + `\n\nOdesláno: ${when} · ${page}`,
-      html: html(def, values, rows, when, page, subject),
+      html: html(def, values, rows, when, page, subject, lang),
     });
   } catch (e) {
     console.error('mail failed:', e && e.message);
@@ -296,6 +308,6 @@ module.exports = async function handler(req, res) {
     });
     return finish(false, 'mail', 500);
   }
-  await discord(def, newLead(def, values));
+  await discord(def, newLead(def, values, lang));
   return finish(true);
 };
